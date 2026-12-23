@@ -1,0 +1,7 @@
+.DS_Store
+
+# APM package cache and local deployment output
+apm_modules/
+.agents/
+.claude/
+.opencode/
