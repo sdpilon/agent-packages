@@ -24,6 +24,13 @@ Skills live under `skills/<name>/SKILL.md` and follow the
 | Skill | What it does |
 |---|---|
 | [`land`](skills/land/SKILL.md) | Takes finished work to a green, mergeable pull request, and merges only when the project authorizes it. |
+| [`playwright-automation`](skills/playwright-automation/SKILL.md) | Playwright/Chromium gotchas: reusing an installed browser and resolving stacked file choosers. |
+| [`request-install`](skills/request-install/SKILL.md) | Ask for approval before installing new software instead of installing it directly. |
+| [`show-me`](skills/show-me/SKILL.md) | Explain topics visually with concise diagrams, sketches, and focused HTML artifacts. |
+| [`wrapup`](skills/wrapup/SKILL.md) | Sweep for unfinished work, uncommitted changes, stale docs, and other loose ends before closing a session. |
+| [`prior-art`](skills/prior-art/SKILL.md) | Research whether an idea or tool already exists; rank closest matches and report the gaps. |
+| [`writing-opencode-skills`](skills/writing-opencode-skills/SKILL.md) | Write, adapt, and troubleshoot OpenCode skills. |
+| [`herdr-app`](skills/herdr-app/SKILL.md) | Change a Herdr app setup: layouts, themes, keybindings, panels, and mods. |
 
 ## Releases
 
