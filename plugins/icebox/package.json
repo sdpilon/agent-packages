@@ -1,0 +1,14 @@
+{
+  "name": "opencode-plugin-icebox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenCode plugin: a low-friction personal idea backlog (the Icebox) with natural-language capture and a /icebox command",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": ["index.ts"],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
