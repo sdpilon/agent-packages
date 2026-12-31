@@ -367,45 +367,50 @@ export default plugin.defineWindow((ctx) => {
       if (!showGoUsage.Get()) return null
       return view.Memo("go-usage-pill", `${usageTick.Version()}:${settingsTick.Version()}`, () => {
         const pill = pillState()
-        return ui.row({ w: "full", align: "center" }, [
-          ui.row(
-            {
-              key: "go-usage-trigger",
-              role: "button",
-              label: pill.help,
-              help: pill.help,
-              align: "center",
-              h: 26,
-              px: 10,
-              radius: 13,
-              fill: "surface-2",
-              hover: "surface-hover",
-              border: "border-weak",
-              borderWidth: 1,
-              cursor: "pointer",
-              shrink: true,
-              onPress: view.Handler(() =>
-                Popover.Toggle({
-                  id: "go-usage",
-                  anchorKey: "go-usage-trigger",
-                  triggerKey: "go-usage-trigger",
-                  side: "top",
-                  align: "start",
-                  gap: 8,
-                }),
-              ),
-            },
-            [
-              ui.text(pill.text, {
-                size: 12,
-                color: pill.tone === "danger" ? "status-danger" : pill.tone === "warning" ? "status-warning" : "text-base",
-                noWrap: true,
-                truncate: true,
-                shrink: true,
+        // Match the sidebar's top action rows: faint text and icon that brighten on hover,
+        // with no fill or border until hovered. Warning and danger keep their status colors.
+        const ink = pill.tone === "danger" ? "status-danger" : pill.tone === "warning" ? "status-warning" : "text-faint"
+        const hoverInk = ink === "text-faint" ? "text-chrome" : ink
+        return ui.row(
+          {
+            key: "go-usage-trigger",
+            role: "button",
+            label: pill.help,
+            help: pill.help,
+            w: "full",
+            h: 28,
+            px: 8,
+            gap: 8,
+            align: "center",
+            radius: 6,
+            hoverGroup: true,
+            hover: "surface-hover",
+            press: "surface-press",
+            cursor: "pointer",
+            focusable: true,
+            onPress: view.Handler(() =>
+              Popover.Toggle({
+                id: "go-usage",
+                anchorKey: "go-usage-trigger",
+                triggerKey: "go-usage-trigger",
+                side: "top",
+                align: "start",
+                gap: 8,
               }),
-            ],
-          ),
-        ])
+            ),
+          },
+          [
+            ui.icon("speed-test", { size: 16, color: ink, hoverGroupColor: hoverInk }),
+            ui.text(pill.text, {
+              size: 13,
+              color: ink,
+              hoverGroupColor: hoverInk,
+              noWrap: true,
+              truncate: true,
+              shrink: true,
+            }),
+          ],
+        )
       })
     },
   })
