@@ -61,14 +61,34 @@ export default plugin.defineWindow((ctx) => {
   const Popover = ctx.GetService("Popover")
   const Process = ctx.GetService("Process")
   const Sessions = ctx.GetService("Sessions")
+  const Store = ctx.GetService("Store")
   const System = ctx.GetService("System")
+
+  // Settings, edited on the OpenCode Tweaks settings page and saved with the app.
+  const showComposer = Store.Value("composer.show", true)
+  const showDirectory = Store.Value("composer.directory", true)
+  const showBranch = Store.Value("composer.branch", true)
+  const showGoUsage = Store.Value("goUsage.show", true)
 
   const tick = ctx.CreateSignal() // composer status redraws
   const usageTick = ctx.CreateSignal() // OpenCode Go usage redraws
+  const settingsTick = ctx.CreateSignal() // settings page redraws
 
   let stopped = false
   ctx.Disposing.Connect(() => {
     stopped = true
+  })
+
+  showComposer.Changed.Connect(() => settingsTick.Fire())
+  showDirectory.Changed.Connect(() => settingsTick.Fire())
+  showBranch.Changed.Connect(() => settingsTick.Fire())
+  showGoUsage.Changed.Connect(() => {
+    settingsTick.Fire()
+    if (showGoUsage.Get()) {
+      if (!stopped) void loadUsage(true)
+    } else {
+      Popover.Close()
+    }
   })
 
   // ---------------------------------------------------------------- status
@@ -122,14 +142,32 @@ export default plugin.defineWindow((ctx) => {
     at: "composer.toolbar",
     render: (view, props) => {
       const dir = props.directory
-      if (!dir) return null
+      const composerEnabled = showComposer.Get()
+      const directoryEnabled = showDirectory.Get()
+      const branchEnabled = showBranch.Get()
+      if (!dir || !composerEnabled || (!directoryEnabled && !branchEnabled)) return null
       const sessionId = props.sessionId
       const session = sessionId ? Sessions.Get(sessionId) : null
       const branch = sessionId ? branches.get(sessionId) : undefined
-      const version = `${dir}:${sessionId ?? "draft"}:${session?.version ?? 0}:${branch ?? "-"}:${tick.Version()}`
+      const version = `${dir}:${sessionId ?? "draft"}:${session?.version ?? 0}:${branch ?? "-"}:${settingsTick.Version()}:${tick.Version()}`
+
+      const folder = directoryEnabled
+        ? [
+            ui.text(dir, {
+              size: 11,
+              color: "text-weak",
+              mono: true,
+              noWrap: true,
+              truncate: true,
+              dir: "ltr",
+              help: dir,
+              shrink: true,
+            }),
+          ]
+        : []
 
       const branchBadge =
-        branch === undefined
+        !branchEnabled || branch === undefined
           ? []
           : branch === ""
             ? [ui.badge({ text: "No git", variant: "neutral", icon: "git-branch" })]
@@ -142,20 +180,8 @@ export default plugin.defineWindow((ctx) => {
                 }),
               ]
 
-      return view.Memo("composer-status", version, () =>
-        ui.frame({ direction: "row", gap: 6, align: "center", px: 4 }, [
-          ui.text(dir, {
-            size: 11,
-            color: "text-weak",
-            mono: true,
-            noWrap: true,
-            truncate: true,
-            dir: "ltr",
-            help: dir,
-            shrink: true,
-          }),
-          ...branchBadge,
-        ]),
+      return view.Memo("opencode-tweaks-composer-status", version, () =>
+        ui.frame({ direction: "row", gap: 6, align: "center", px: 4 }, [...folder, ...branchBadge]),
       )
     },
   })
@@ -217,12 +243,12 @@ export default plugin.defineWindow((ctx) => {
 
   void (async () => {
     while (!stopped) {
-      await loadUsage(true)
+      if (showGoUsage.Get()) await loadUsage(true)
       await task.wait(60)
     }
   })()
   ctx.FocusChanged.Connect((focused) => {
-    if (focused && !stopped) void loadUsage(true)
+    if (focused && !stopped && showGoUsage.Get()) void loadUsage(true)
   })
 
   function meterRow(label: string, m: Meter | undefined) {
@@ -337,8 +363,9 @@ export default plugin.defineWindow((ctx) => {
   ctx.AddSlot({
     id: "go-usage-pill",
     at: "sidebar.footer",
-    render: (view) =>
-      view.Memo("go-usage-pill", `${usageTick.Version()}`, () => {
+    render: (view) => {
+      if (!showGoUsage.Get()) return null
+      return view.Memo("go-usage-pill", `${usageTick.Version()}:${settingsTick.Version()}`, () => {
         const pill = pillState()
         return ui.row({ w: "full", align: "center" }, [
           ui.row(
@@ -378,6 +405,106 @@ export default plugin.defineWindow((ctx) => {
               }),
             ],
           ),
+        ])
+      })
+    },
+  })
+
+  // ---------------------------------------------------------------- settings
+  const settingsEntries = [
+    {
+      id: "opencode-tweaks.composer-status",
+      title: "Show composer status",
+      description: "Workspace folder and git branch in the composer toolbar.",
+      keywords: "composer toolbar workspace folder git branch",
+    },
+    {
+      id: "opencode-tweaks.workspace-folder",
+      title: "Show workspace folder",
+      description: "The session's workspace directory in the composer toolbar.",
+      keywords: "composer directory path folder",
+    },
+    {
+      id: "opencode-tweaks.git-branch",
+      title: "Show git branch",
+      description: "The current git branch of the session workspace in the composer toolbar.",
+      keywords: "composer git branch head",
+    },
+    {
+      id: "opencode-tweaks.go-usage",
+      title: "Show OpenCode Go usage",
+      description: "5-hour, weekly, and monthly usage in the sidebar footer.",
+      keywords: "go usage limits sidebar pill quota",
+    },
+  ]
+
+  ctx.AddSettingsPage({
+    id: "opencode-tweaks",
+    title: "OpenCode Tweaks",
+    description: "What the OpenCode Tweaks plugin shows.",
+    entries: settingsEntries,
+    render: (view) =>
+      view.Memo("opencode-tweaks-settings", `${settingsTick.Version()}`, () => {
+        const composer = showComposer.Get()
+        return ui.col({ gap: 16, w: "full" }, [
+          ui.settingsList({ title: "Composer toolbar" }, [
+            ui.settingsRow(
+              {
+                id: "opencode-tweaks.composer-status",
+                title: "Show composer status",
+                description: "Workspace folder and git branch in the composer toolbar.",
+              },
+              ui.switch({
+                checked: composer,
+                onChange: view.Handler((event) => {
+                  showComposer.Set(event.checked === true)
+                }),
+              }),
+            ),
+            ui.settingsRow(
+              {
+                id: "opencode-tweaks.workspace-folder",
+                title: "Show workspace folder",
+                description: "The session's workspace directory in the composer toolbar.",
+              },
+              ui.switch({
+                checked: showDirectory.Get(),
+                disabled: !composer,
+                onChange: view.Handler((event) => {
+                  showDirectory.Set(event.checked === true)
+                }),
+              }),
+            ),
+            ui.settingsRow(
+              {
+                id: "opencode-tweaks.git-branch",
+                title: "Show git branch",
+                description: "The current git branch of the session workspace in the composer toolbar.",
+              },
+              ui.switch({
+                checked: showBranch.Get(),
+                disabled: !composer,
+                onChange: view.Handler((event) => {
+                  showBranch.Set(event.checked === true)
+                }),
+              }),
+            ),
+          ]),
+          ui.settingsList({ title: "Sidebar" }, [
+            ui.settingsRow(
+              {
+                id: "opencode-tweaks.go-usage",
+                title: "Show OpenCode Go usage",
+                description: "5-hour, weekly, and monthly usage in the sidebar footer.",
+              },
+              ui.switch({
+                checked: showGoUsage.Get(),
+                onChange: view.Handler((event) => {
+                  showGoUsage.Set(event.checked === true)
+                }),
+              }),
+            ),
+          ]),
         ])
       }),
   })

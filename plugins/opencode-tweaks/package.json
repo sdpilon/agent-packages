@@ -1,0 +1,14 @@
+{
+  "name": "opencode-plugin-tweaks",
+  "version": "0.5.0",
+  "private": true,
+  "description": "OpenCode Desktop plugin: workspace folder and git branch in the composer toolbar, an OpenCode Go usage pill in the sidebar footer, and a settings page to toggle them",
+  "type": "module",
+  "exports": {
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": ["gui"],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}

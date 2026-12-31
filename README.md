@@ -36,7 +36,7 @@ Skills live under `skills/<name>/SKILL.md` and follow the
 
 OpenCode plugins live under `plugins/<name>/`.
 
-- [`composer-status`](plugins/composer-status) — OpenCode Desktop GUI plugin. Shows the workspace folder and git branch in the composer toolbar, and an OpenCode Go usage pill (5-hour, weekly, and monthly windows) in the sidebar footer.
+- [`opencode-tweaks`](plugins/opencode-tweaks) — OpenCode Desktop GUI plugin. Shows the workspace folder and git branch in the composer toolbar and an OpenCode Go usage pill (5-hour, weekly, and monthly windows) in the sidebar footer, with an **OpenCode Tweaks** settings page to toggle each item.
 - [`plugin-workbench`](plugins/plugin-workbench) — OpenCode Desktop GUI plugin. Adds a "New plugin session" button to the sidebar that creates a session in the OpenCode plugin workspace (`~/.config/opencode`, or `options.pluginDirectory`) and opens it.
 - [`icebox`](plugins/icebox) — OpenCode server plugin. A low-friction personal idea backlog: say an idea is for the "icebox" (e.g. "icebox this") and it is appended to a Markdown file; `/icebox` shows the list and `/icebox <idea>` adds one.
 - [`pr-walkthrough`](plugins/pr-walkthrough) — OpenCode server plugin. Adds `/walkthrough` to visually walk through a PR, branch, or diff one stop at a time with rendered Mermaid diagrams, change maps, and plain-English explanations.
@@ -44,7 +44,7 @@ OpenCode plugins live under `plugins/<name>/`.
 Install one with the CLI, or point a `plugins` entry at the directory:
 
 ```bash
-opencode plugin add 'github:sdpilon/agent-packages#main::path:plugins/composer-status'
+opencode plugin add 'github:sdpilon/agent-packages#main::path:plugins/opencode-tweaks'
 opencode plugin add 'github:sdpilon/agent-packages#main::path:plugins/plugin-workbench'
 opencode plugin add 'github:sdpilon/agent-packages#main::path:plugins/icebox'
 opencode plugin add 'github:sdpilon/agent-packages#main::path:plugins/pr-walkthrough'
@@ -52,7 +52,7 @@ opencode plugin add 'github:sdpilon/agent-packages#main::path:plugins/pr-walkthr
 
 Plugin `icebox` stores ideas in the Markdown file at `options.file` (default `~/icebox.md`); set it in the plugin's `plugins` entry, e.g. `{ "package": "…/plugins/icebox", "options": { "file": "/path/to/icebox.md" } }`.
 
-Plugin `composer-status` reads a read-only OpenCode Go key from `opencode-go.key` in its own plugin data directory (the pill menu shows the exact path when the key is missing).
+Plugin `opencode-tweaks` reads a read-only OpenCode Go key from `opencode-go.key` in its own plugin data directory (the pill menu shows the exact path when the key is missing). Its settings page in Settings → OpenCode Tweaks toggles the composer status, workspace folder, git branch, and Go usage pill.
 
 ## Releases
 
