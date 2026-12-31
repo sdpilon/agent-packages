@@ -263,9 +263,19 @@ export default plugin.defineWindow((ctx) => {
   ctx.AddPopover({
     id: "go-usage",
     title: "OpenCode Go usage",
+    width: 300,
     render: (view) =>
       view.Memo("go-usage-menu", `${usageTick.Version()}`, () => {
-        const pad = { gap: 12, w: "full" as const, p: 12 }
+        const pad = {
+          gap: 12,
+          w: "full" as const,
+          p: 12,
+          radius: 8,
+          fill: "surface-1" as const,
+          border: "border-weak" as const,
+          borderWidth: 1,
+          shadow: "floating" as const,
+        }
         const keyFile = `${App.PluginDataDir()}/${KEY_FILE}`
         if (loading && !usage && !error) {
           return ui.col(pad, [ui.text("Reading your usage…", { size: 12, color: "text-weak" })])
