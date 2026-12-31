@@ -1,0 +1,14 @@
+{
+  "name": "opencode-plugin-pr-walkthrough",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenCode server plugin: interactive visual walkthrough of a PR, branch, or diff with rendered Mermaid diagrams",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": ["index.ts"],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
