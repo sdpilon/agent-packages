@@ -64,7 +64,7 @@ export default plugin.defineWindow((ctx) => {
   const Store = ctx.GetService("Store")
   const System = ctx.GetService("System")
 
-  // Settings, edited on the OpenCode Tweaks settings page and saved with the app.
+  // Settings, edited on the Info Tweaks settings page and saved with the app.
   const showComposer = Store.Value("composer.show", true)
   const showDirectory = Store.Value("composer.directory", true)
   const showBranch = Store.Value("composer.branch", true)
@@ -180,7 +180,7 @@ export default plugin.defineWindow((ctx) => {
                 }),
               ]
 
-      return view.Memo("opencode-tweaks-composer-status", version, () =>
+      return view.Memo("info-tweaks-composer-status", version, () =>
         ui.frame({ direction: "row", gap: 6, align: "center", px: 4 }, [...folder, ...branchBadge]),
       )
     },
@@ -419,25 +419,25 @@ export default plugin.defineWindow((ctx) => {
   // ---------------------------------------------------------------- settings
   const settingsEntries = [
     {
-      id: "opencode-tweaks.composer-status",
+      id: "info-tweaks.composer-status",
       title: "Show composer status",
       description: "Workspace folder and git branch in the composer toolbar.",
       keywords: "composer toolbar workspace folder git branch",
     },
     {
-      id: "opencode-tweaks.workspace-folder",
+      id: "info-tweaks.workspace-folder",
       title: "Show workspace folder",
       description: "The session's workspace directory in the composer toolbar.",
       keywords: "composer directory path folder",
     },
     {
-      id: "opencode-tweaks.git-branch",
+      id: "info-tweaks.git-branch",
       title: "Show git branch",
       description: "The current git branch of the session workspace in the composer toolbar.",
       keywords: "composer git branch head",
     },
     {
-      id: "opencode-tweaks.go-usage",
+      id: "info-tweaks.go-usage",
       title: "Show OpenCode Go usage",
       description: "5-hour, weekly, and monthly usage in the sidebar footer.",
       keywords: "go usage limits sidebar pill quota",
@@ -445,18 +445,18 @@ export default plugin.defineWindow((ctx) => {
   ]
 
   ctx.AddSettingsPage({
-    id: "opencode-tweaks",
-    title: "OpenCode Tweaks",
-    description: "What the OpenCode Tweaks plugin shows.",
+    id: "info-tweaks",
+    title: "Info Tweaks",
+    description: "What the Info Tweaks plugin shows.",
     entries: settingsEntries,
     render: (view) =>
-      view.Memo("opencode-tweaks-settings", `${settingsTick.Version()}`, () => {
+      view.Memo("info-tweaks-settings", `${settingsTick.Version()}`, () => {
         const composer = showComposer.Get()
         return ui.col({ gap: 16, w: "full" }, [
           ui.settingsList({ title: "Composer toolbar" }, [
             ui.settingsRow(
               {
-                id: "opencode-tweaks.composer-status",
+                id: "info-tweaks.composer-status",
                 title: "Show composer status",
                 description: "Workspace folder and git branch in the composer toolbar.",
               },
@@ -469,7 +469,7 @@ export default plugin.defineWindow((ctx) => {
             ),
             ui.settingsRow(
               {
-                id: "opencode-tweaks.workspace-folder",
+                id: "info-tweaks.workspace-folder",
                 title: "Show workspace folder",
                 description: "The session's workspace directory in the composer toolbar.",
               },
@@ -483,7 +483,7 @@ export default plugin.defineWindow((ctx) => {
             ),
             ui.settingsRow(
               {
-                id: "opencode-tweaks.git-branch",
+                id: "info-tweaks.git-branch",
                 title: "Show git branch",
                 description: "The current git branch of the session workspace in the composer toolbar.",
               },
@@ -499,7 +499,7 @@ export default plugin.defineWindow((ctx) => {
           ui.settingsList({ title: "Sidebar" }, [
             ui.settingsRow(
               {
-                id: "opencode-tweaks.go-usage",
+                id: "info-tweaks.go-usage",
                 title: "Show OpenCode Go usage",
                 description: "5-hour, weekly, and monthly usage in the sidebar footer.",
               },

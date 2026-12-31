@@ -1,6 +1,6 @@
-id = "opencode-tweaks"
-name = "OpenCode Tweaks"
-version = "0.5.3"
+id = "info-tweaks"
+name = "Info Tweaks"
+version = "0.6.0"
 contract = "1.22"
 description = "Workspace folder and git branch in the composer toolbar, an OpenCode Go usage pill in the sidebar footer, and settings to toggle them"
 capabilities = ["process", "network"]
