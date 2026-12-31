@@ -400,7 +400,7 @@ export default plugin.defineWindow((ctx) => {
               ),
             },
             [
-              ui.icon("speed-test", { size: 16, color: ink, hoverGroupColor: hoverInk }),
+              ui.icon("opencode-go", { size: 16, color: ink, hoverGroupColor: hoverInk }),
               ui.text(pill.text, {
                 size: 13,
                 color: ink,
