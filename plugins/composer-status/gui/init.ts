@@ -269,7 +269,7 @@ export default plugin.defineWindow((ctx) => {
         const pad = {
           gap: 12,
           w: "full" as const,
-          p: 12,
+          pad: 12,
           radius: 8,
           fill: "surface-1" as const,
           border: "border-weak" as const,
