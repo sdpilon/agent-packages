@@ -58,6 +58,7 @@ function ago(ts: number): string {
 export default plugin.defineWindow((ctx) => {
   const App = ctx.GetService("App")
   const Http = ctx.GetService("Http")
+  const Popover = ctx.GetService("Popover")
   const Process = ctx.GetService("Process")
   const Sessions = ctx.GetService("Sessions")
   const System = ctx.GetService("System")
@@ -246,32 +247,36 @@ export default plugin.defineWindow((ctx) => {
     ])
   }
 
-  ctx.AddComposerPill({
+  function pillState(): { text: string; tone: "warning" | "danger" | undefined; help: string } {
+    if (loading && !usage && !error) return { text: "Go …", tone: undefined, help: "OpenCode Go usage" }
+    if (!key && !usage && !error) return { text: "Go · set key", tone: undefined, help: "OpenCode Go: no API key yet" }
+    if (!usage) return { text: "Go !", tone: "danger", help: error ?? "OpenCode Go usage" }
+    const text = METERS.map(([name, short]) => `${short} ${Math.round(usage![name]?.percent ?? 0)}%`).join(" · ")
+    const worst = METERS.reduce<Meter | undefined>((acc, [name]) => {
+      const m = usage![name]
+      return !acc || (m?.percent ?? 0) > (acc.percent ?? 0) ? m : acc
+    }, undefined)
+    const tone = meterTone(worst)
+    return { text, tone: tone === "danger" ? "danger" : tone === "warning" ? "warning" : undefined, help: "OpenCode Go usage" }
+  }
+
+  ctx.AddPopover({
     id: "go-usage",
-    show: () => {
-      if (loading && !usage && !error) return { label: "Go …", title: "OpenCode Go usage" }
-      if (!key && !usage && !error) return { label: "Go · set key", title: "OpenCode Go: no API key yet" }
-      if (!usage) return { label: "Go !", title: error ?? "OpenCode Go usage" }
-      const label = METERS.map(([name, short]) => `${short} ${Math.round(usage![name]?.percent ?? 0)}%`).join(" · ")
-      const worst = METERS.reduce<Meter | undefined>((acc, [name]) => {
-        const m = usage![name]
-        return !acc || (m?.percent ?? 0) > (acc.percent ?? 0) ? m : acc
-      }, undefined)
-      const tone = meterTone(worst)
-      return { label, title: "OpenCode Go usage", tone: tone === "danger" ? "danger" : tone === "warning" ? "warning" : undefined }
-    },
-    renderMenu: (view) =>
+    title: "OpenCode Go usage",
+    render: (view) =>
       view.Memo("go-usage-menu", `${usageTick.Version()}`, () => {
+        const pad = { gap: 12, w: "full" as const, p: 12 }
         const keyFile = `${App.PluginDataDir()}/${KEY_FILE}`
         if (loading && !usage && !error) {
-          return ui.text("Reading your usage…", { size: 12, color: "text-weak" })
+          return ui.col(pad, [ui.text("Reading your usage…", { size: 12, color: "text-weak" })])
         }
         if (!key && !usage && !error) {
-          return ui.col({ gap: 8, w: "full" }, [
+          return ui.col(pad, [
             ui.text("No OpenCode Go API key yet.", { size: 12, color: "text-base" }),
             ui.text("Save a read-only key from OpenCode Console → Account → Personal API keys to:", {
               size: 11,
               color: "text-weak",
+              wrap: true,
             }),
             ui.text(keyFile, { size: 11, color: "text-base", mono: true, selectable: true, wrap: true }),
             ui.row({ justify: "end" }, [
@@ -285,8 +290,8 @@ export default plugin.defineWindow((ctx) => {
           ])
         }
         if (!usage) {
-          return ui.col({ gap: 10, w: "full" }, [
-            ui.text(error ?? "The usage endpoint did not answer.", { size: 12, color: "status-danger" }),
+          return ui.col(pad, [
+            ui.text(error ?? "The usage endpoint did not answer.", { size: 12, color: "status-danger", wrap: true }),
             ui.row({ justify: "end" }, [
               ui.button({
                 text: "Retry",
@@ -299,7 +304,7 @@ export default plugin.defineWindow((ctx) => {
             ]),
           ])
         }
-        return ui.col({ gap: 12, w: "full" }, [
+        return ui.col(pad, [
           ui.text("OpenCode Go usage", { size: 13, weight: "semibold", color: "text-strong" }),
           ...METERS.map(([name, , label]) => meterRow(label, usage![name])),
           ...(error ? [ui.text(error, { size: 11, color: "status-danger", wrap: true })] : []),
@@ -315,6 +320,33 @@ export default plugin.defineWindow((ctx) => {
               }),
             }),
           ]),
+        ])
+      }),
+  })
+
+  ctx.AddSlot({
+    id: "go-usage-pill",
+    at: "sidebar.footer",
+    render: (view) =>
+      view.Memo("go-usage-pill", `${usageTick.Version()}`, () => {
+        const pill = pillState()
+        return ui.row({ w: "full", align: "center" }, [
+          ui.pill({
+            key: "go-usage-trigger",
+            text: pill.text,
+            tone: pill.tone,
+            help: pill.help,
+            onPress: view.Handler(() =>
+              Popover.Toggle({
+                id: "go-usage",
+                anchorKey: "go-usage-trigger",
+                triggerKey: "go-usage-trigger",
+                side: "right",
+                align: "end",
+                gap: 8,
+              }),
+            ),
+          }),
         ])
       }),
   })

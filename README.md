@@ -36,7 +36,7 @@ Skills live under `skills/<name>/SKILL.md` and follow the
 
 OpenCode plugins live under `plugins/<name>/`.
 
-- [`composer-status`](plugins/composer-status) — OpenCode Desktop GUI plugin. Shows the workspace folder and git branch in the composer toolbar, and an OpenCode Go usage pill (5-hour, weekly, and monthly windows) above the composer.
+- [`composer-status`](plugins/composer-status) — OpenCode Desktop GUI plugin. Shows the workspace folder and git branch in the composer toolbar, and an OpenCode Go usage pill (5-hour, weekly, and monthly windows) in the sidebar footer.
 
 Install it with the CLI, or point a `plugins` entry at the directory:
 
