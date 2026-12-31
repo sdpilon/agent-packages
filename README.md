@@ -32,6 +32,20 @@ Skills live under `skills/<name>/SKILL.md` and follow the
 | [`writing-opencode-skills`](skills/writing-opencode-skills/SKILL.md) | Write, adapt, and troubleshoot OpenCode skills. |
 | [`herdr-app`](skills/herdr-app/SKILL.md) | Change a Herdr app setup: layouts, themes, keybindings, panels, and mods. |
 
+## Plugins
+
+OpenCode plugins live under `plugins/<name>/`.
+
+- [`composer-status`](plugins/composer-status) — OpenCode Desktop GUI plugin. Shows the workspace folder and git branch in the composer toolbar, and an OpenCode Go usage pill (5-hour, weekly, and monthly windows) above the composer.
+
+Install it with the CLI, or point a `plugins` entry at the directory:
+
+```bash
+opencode plugin add 'github:sdpilon/agent-packages#main::path:plugins/composer-status'
+```
+
+Plugin `composer-status` reads a read-only OpenCode Go key from `opencode-go.key` in its own plugin data directory (the pill menu shows the exact path when the key is missing).
+
 ## Releases
 
 Releases are immutable git tags (`vMAJOR.MINOR.PATCH`) whose version matches
