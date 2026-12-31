@@ -73,6 +73,18 @@ concrete choices ("commit", "stash", "leave it") instead of an open question.
    project is for, check whether its one-line description still fits. Ask before
    rewriting it.
 
+9. **Extra wrap-up steps.** Two optional files add steps of their own:
+   - **Global — `~/.agents/wrapup.md`:** steps for every session on this
+     machine.
+   - **Project — `.agents/wrapup.md` in the project root** (the git top-level,
+     or the current directory outside a repository): steps for this project
+     only.
+
+   Read each file that exists and carry out any step whose condition applies,
+   with the same rules as the rest of the sweep — including asking before
+   acting. If both files cover the same task, do it once. An absent file is
+   normal; report it only in the verdict.
+
 ## Deferred means written down
 
 If the user chooses to defer something, writing it down is part of deferring. A
@@ -95,6 +107,8 @@ Wrap-up:
 - Notes: <nothing new / saved: where>
 - Docs: <current / updated / left stale, where noted>
 - Project index: <current / updated / not applicable>
+- Global steps: <absent / none applied / done: what>
+- Project steps: <absent / none applied / done: what>
 
 Verdict: clear to close. / Not yet: <what is still open>.
 ```
