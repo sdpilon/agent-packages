@@ -1,0 +1,14 @@
+{
+  "name": "opencode-plugin-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenCode Desktop plugin: a sidebar button that starts a new session in the OpenCode plugin workspace and opens it",
+  "type": "module",
+  "exports": {
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": ["gui"],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}

@@ -1,0 +1,7 @@
+id = "plugin-workbench"
+name = "Plugin workbench"
+version = "0.1.0"
+contract = "1.22"
+description = "Adds a sidebar button that starts a new session in the OpenCode plugin workspace and opens it"
+capabilities = ["process", "server-write"]
+entry = "init.ts"

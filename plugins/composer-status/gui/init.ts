@@ -60,10 +60,8 @@ export default plugin.defineWindow((ctx) => {
   const Http = ctx.GetService("Http")
   const Popover = ctx.GetService("Popover")
   const Process = ctx.GetService("Process")
-  const Server = ctx.GetService("Server")
   const Sessions = ctx.GetService("Sessions")
   const System = ctx.GetService("System")
-  const Toast = ctx.GetService("Toast")
 
   const tick = ctx.CreateSignal() // composer status redraws
   const usageTick = ctx.CreateSignal() // OpenCode Go usage redraws
@@ -382,53 +380,5 @@ export default plugin.defineWindow((ctx) => {
           ),
         ])
       }),
-  })
-
-  // ------------------------------------------------------------ utilities
-  async function startSession(directory: string) {
-    const res = await Server.RequestAsync("POST", "/api/session", { location: { directory } })
-    const info = res.ok ? (res.json?.data ?? res.json) : undefined
-    const id: string | undefined = info?.id
-    if (!id) {
-      Toast.Error("Could not start a new session", res.error ?? `HTTP ${res.status}`)
-      return
-    }
-    const url = `opencode://session/${id}`
-    const platform = App.Platform
-    const out =
-      platform === "macos"
-        ? await Process.RunAsync({ program: "open", args: [url] })
-        : platform === "linux"
-          ? await Process.RunAsync({ program: "xdg-open", args: [url] })
-          : platform === "windows"
-            ? await Process.RunAsync({ program: "cmd", args: ["/c", "start", "", url] })
-            : undefined
-    if (!out) {
-      Toast.Error("Could not open the new session", platform)
-      return
-    }
-    if (!out.ok) Toast.Error("Could not open the new session", out.stderr.trim() || out.error || `exit ${out.code}`)
-  }
-
-  ctx.AddSlot({
-    id: "utilities",
-    at: "sidebar.section",
-    render: (view, props) => {
-      const dir = props.directory
-      if (!dir) return null
-      return view.Memo("utilities", dir, () =>
-        ui.row({ w: "full", gap: 4, align: "center" }, [
-          ui.button({
-            text: "New session here",
-            icon: "plus",
-            size: "small",
-            variant: "ghost",
-            onPress: view.Handler(async () => {
-              await startSession(dir)
-            }),
-          }),
-        ]),
-      )
-    },
   })
 })
