@@ -341,22 +341,43 @@ export default plugin.defineWindow((ctx) => {
       view.Memo("go-usage-pill", `${usageTick.Version()}`, () => {
         const pill = pillState()
         return ui.row({ w: "full", align: "center" }, [
-          ui.pill({
-            key: "go-usage-trigger",
-            text: pill.text,
-            tone: pill.tone,
-            help: pill.help,
-            onPress: view.Handler(() =>
-              Popover.Toggle({
-                id: "go-usage",
-                anchorKey: "go-usage-trigger",
-                triggerKey: "go-usage-trigger",
-                side: "top",
-                align: "start",
-                gap: 8,
+          ui.row(
+            {
+              key: "go-usage-trigger",
+              role: "button",
+              label: pill.help,
+              help: pill.help,
+              align: "center",
+              h: 26,
+              px: 10,
+              radius: 13,
+              fill: "surface-2",
+              hover: "surface-hover",
+              border: "border-weak",
+              borderWidth: 1,
+              cursor: "pointer",
+              shrink: true,
+              onPress: view.Handler(() =>
+                Popover.Toggle({
+                  id: "go-usage",
+                  anchorKey: "go-usage-trigger",
+                  triggerKey: "go-usage-trigger",
+                  side: "top",
+                  align: "start",
+                  gap: 8,
+                }),
+              ),
+            },
+            [
+              ui.text(pill.text, {
+                size: 12,
+                color: pill.tone === "danger" ? "status-danger" : pill.tone === "warning" ? "status-warning" : "text-base",
+                noWrap: true,
+                truncate: true,
+                shrink: true,
               }),
-            ),
-          }),
+            ],
+          ),
         ])
       }),
   })

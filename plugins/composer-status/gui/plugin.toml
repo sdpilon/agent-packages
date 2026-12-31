@@ -1,6 +1,6 @@
 id = "composer-status"
 name = "Composer status"
-version = "0.3.4"
+version = "0.3.5"
 contract = "1.22"
 description = "Workspace folder and git branch in the composer toolbar, and an OpenCode Go usage pill in the sidebar footer"
 capabilities = ["process", "network"]
