@@ -2,7 +2,7 @@
   "name": "opencode-plugin-workbench",
   "version": "0.1.0",
   "private": true,
-  "description": "OpenCode Desktop plugin: a sidebar button that starts a new session in the OpenCode plugin workspace and opens it",
+  "description": "OpenCode Desktop plugin: sidebar buttons that open draft sessions for a machine-local OpenCode plugin or a public agent-packages plugin",
   "type": "module",
   "exports": {
     "./gui-experimental": "./gui/plugin.toml"

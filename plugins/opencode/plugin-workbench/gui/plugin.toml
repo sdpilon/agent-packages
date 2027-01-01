@@ -1,0 +1,7 @@
+id = "plugin-workbench"
+name = "Plugin workbench"
+version = "0.1.0"
+contract = "1.22"
+description = "Adds sidebar buttons that open draft sessions for a machine-local OpenCode plugin or a public agent-packages plugin"
+capabilities = ["process"]
+entry = "init.ts"
