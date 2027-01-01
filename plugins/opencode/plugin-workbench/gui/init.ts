@@ -85,7 +85,7 @@ export default plugin.defineWindow((ctx) => {
       view.Memo("new-plugin-menu", "", () => {
         const card = {
           gap: 2,
-          w: "full" as const,
+          w: 260,
           pad: 6,
           radius: 8,
           fill: "surface-1" as const,
@@ -169,44 +169,46 @@ export default plugin.defineWindow((ctx) => {
     id: "utilities",
     at: "sidebar.section",
     render: (view) =>
-      ui.row(
-        {
-          key: "new-plugin-trigger",
-          role: "button",
-          label: "New plugin session",
-          help: "New plugin session",
-          w: "full",
-          h: 28,
-          px: 8,
-          gap: 8,
-          align: "center",
-          radius: 6,
-          hoverGroup: true,
-          hover: "surface-hover",
-          press: "surface-press",
-          cursor: "pointer",
-          onPress: view.Handler(() =>
-            Popover.Toggle({
-              id: "new-plugin",
-              anchorKey: "new-plugin-trigger",
-              triggerKey: "new-plugin-trigger",
-              side: "bottom",
-              align: "start",
-              gap: 6,
+      ui.row({ w: "full", gap: 4, align: "center" }, [
+        ui.row(
+          {
+            key: "new-plugin-trigger",
+            role: "button",
+            label: "New plugin session",
+            help: "New plugin session",
+            w: "full",
+            h: 28,
+            px: 8,
+            gap: 8,
+            align: "center",
+            radius: 6,
+            hoverGroup: true,
+            hover: "surface-hover",
+            press: "surface-press",
+            cursor: "pointer",
+            onPress: view.Handler(() =>
+              Popover.Toggle({
+                id: "new-plugin",
+                anchorKey: "new-plugin-trigger",
+                triggerKey: "new-plugin-trigger",
+                side: "bottom",
+                align: "start",
+                gap: 6,
+              }),
+            ),
+          },
+          [
+            ui.icon("plus", { size: 16, color: ROW_INK, hoverGroupColor: ROW_HOVER_INK }),
+            ui.text("New plugin session", {
+              size: 13,
+              color: ROW_INK,
+              hoverGroupColor: ROW_HOVER_INK,
+              noWrap: true,
+              truncate: true,
+              shrink: true,
             }),
-          ),
-        },
-        [
-          ui.icon("plus", { size: 16, color: ROW_INK, hoverGroupColor: ROW_HOVER_INK }),
-          ui.text("New plugin session", {
-            size: 13,
-            color: ROW_INK,
-            hoverGroupColor: ROW_HOVER_INK,
-            noWrap: true,
-            truncate: true,
-            shrink: true,
-          }),
-        ],
-      ),
+          ],
+        ),
+      ]),
   })
 })
