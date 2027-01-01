@@ -2,12 +2,13 @@
   "name": "opencode-plugin-workbench",
   "version": "0.1.0",
   "private": true,
-  "description": "OpenCode Desktop plugin: sidebar buttons that open draft sessions for a machine-local OpenCode plugin or a public agent-packages plugin",
+  "description": "OpenCode server and Desktop plugin: a sidebar row and /local-plugin and /public-plugin commands that start OpenCode plugin drafts",
   "type": "module",
   "exports": {
+    ".": "./index.ts",
     "./gui-experimental": "./gui/plugin.toml"
   },
-  "files": ["gui"],
+  "files": ["index.ts", "gui"],
   "dependencies": {
     "@opencode/plugin": "latest"
   }

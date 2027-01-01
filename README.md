@@ -37,7 +37,7 @@ Skills live under `skills/<name>/SKILL.md` and follow the
 OpenCode plugins live under `plugins/opencode/<name>/`.
 
 - [`info-tweaks`](plugins/opencode/info-tweaks) — OpenCode Desktop GUI plugin. Shows the workspace folder and git branch in the composer toolbar and an OpenCode Go usage pill (5-hour, weekly, and monthly windows) in the sidebar footer, with an **Info Tweaks** settings page to toggle each item.
-- [`plugin-workbench`](plugins/opencode/plugin-workbench) — OpenCode Desktop GUI plugin. Adds **Local plugin** and **Public plugin** buttons to the sidebar that open new-session drafts, with a starter prompt, in `~/.config/opencode` or in the `agent-packages` checkout respectively.
+- [`plugin-workbench`](plugins/opencode/plugin-workbench) — OpenCode server + Desktop GUI plugin. Adds a **New plugin session** sidebar row whose popover offers **Local plugin** (`~/.config/opencode`) and **Public plugin** (the `agent-packages` checkout), each opening a new-session draft prefilled with `/local-plugin ` or `/public-plugin `. The commands wrap your plugin idea with the conventions for a machine-local plugin (`~/.config/opencode/plugins/<name>/`) or a public one in this repo (`plugins/opencode/<name>/`).
 - [`icebox`](plugins/opencode/icebox) — OpenCode server plugin. A low-friction personal idea backlog: say an idea is for the "icebox" (e.g. "icebox this") and it is appended to a Markdown file; `/icebox` shows the list and `/icebox <idea>` adds one.
 - [`pr-walkthrough`](plugins/opencode/pr-walkthrough) — OpenCode server plugin. Adds `/walkthrough` to visually walk through a PR, branch, or diff one stop at a time with rendered Mermaid diagrams, change maps, and plain-English explanations.
 
@@ -54,7 +54,7 @@ Plugin `icebox` stores ideas in the Markdown file at `options.file` (default `~/
 
 Plugin `info-tweaks` reads a read-only OpenCode Go key from `opencode-go.key` in its own plugin data directory (the pill menu shows the exact path when the key is missing). Its settings page in Settings → Info Tweaks toggles the composer status, workspace folder, git branch, and Go usage pill.
 
-Plugin `plugin-workbench` opens its public draft in the `agent-packages` checkout registered in `~/.config/home-repo/checkouts.json`; set `options.localDirectory` or `options.publicDirectory` to override either folder.
+Plugin `plugin-workbench` opens its public draft in the `agent-packages` checkout registered in `~/.config/home-repo/checkouts.json`; set `options.localDirectory` or `options.publicDirectory` to override either folder. Its commands are also usable directly: `/local-plugin <idea>` and `/public-plugin <idea>`.
 
 ## Releases
 
